@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Your Lintel Pro key</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .thanks { max-width: 38rem; margin: 0 auto; padding: 5rem 1rem 6rem; text-align: center; }
+    .thanks img { border-radius: 22%; }
+    .thanks h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); margin: 1rem 0 0.5rem; }
+    .keybox { margin: 2rem 0 1rem; padding: 1rem; border-radius: 1rem; background: var(--surface); border: 1px solid var(--line); text-align: left; }
+    .keybox code { display: block; font-size: 0.85rem; line-break: anywhere; word-break: break-all; color: var(--ink); }
+    .status { color: var(--muted); min-height: 1.5em; }
+    .status.error { color: #d93025; }
+    .steps-here { text-align: left; display: inline-block; color: var(--muted); }
+    .steps-here li::marker { color: var(--accent); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="thanks">
+    <img src="img/icon.png" width="80" height="80" alt="">
+    <h1>Thanks for buying Lintel Pro</h1>
+    <p class="status" id="status" role="status">Getting your key…</p>
+    <div class="keybox" id="keybox" hidden>
+      <code id="key"></code>
+    </div>
+    <div class="actions" style="justify-content:center" id="actions" hidden>
+      <button class="button primary" id="copy" type="button">Copy Key</button>
+      <a class="button" href="https://github.com/aaravjain-create/Lintel/releases/latest/download/Lintel.dmg">Download Lintel</a>
+    </div>
+    <ol class="steps-here" id="steps" hidden>
+      <li>Open Lintel and choose <b>Settings › Lintel Pro</b>.</li>
+      <li>Paste the key and click <b>Activate</b>.</li>
+      <li>Keep this key somewhere safe; it works on your other Macs too.</li>
+    </ol>
+  </main>
+  <script>
+    // The key service (a Cloudflare Worker) checks the purchase with Stripe and signs the key.
+    const SERVICE = 'https://lintel-license.REPLACE.workers.dev';
+    const status = document.getElementById('status');
+    const session = new URLSearchParams(location.search).get('session_id');
+    const show = (msg, error) => { status.textContent = msg; status.classList.toggle('error', !!error); };
+    if (!session) {
+      show('This page needs the link from your purchase. Check the receipt email from Stripe, or contact us.', true);
+    } else {
+      fetch(`${SERVICE}/claim?session_id=${encodeURIComponent(session)}`)
+        .then(async (r) => ({ ok: r.ok, body: await r.json().catch(() => ({})) }))
+        .then(({ ok, body }) => {
+          if (!ok || !body.key) return show(body.error || 'Couldn’t get your key. Reload this page to try again.', true);
+          document.getElementById('key').textContent = body.key;
+          ['keybox', 'actions', 'steps'].forEach((id) => { document.getElementById(id).hidden = false; });
+          show(body.email && body.email !== 'customer' ? `Your key, for ${body.email}:` : 'Your key:');
+        })
+        .catch(() => show('Couldn’t reach the key service. Check your connection and reload.', true));
+    }
+    document.getElementById('copy').addEventListener('click', async (e) => {
+      try { await navigator.clipboard.writeText(document.getElementById('key').textContent); e.target.textContent = 'Copied'; }
+      catch { getSelection().selectAllChildren(document.getElementById('key')); e.target.textContent = 'Press ⌘C to copy'; }
+    });
+  </script>
+</body>
+</html>
