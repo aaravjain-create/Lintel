@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lintel for Mac</title>
+  <meta name="description" content="Lintel puts your Mac's notch to work: music, notifications, notes, a file shelf, controls and more. Free to download; Pro is a one-time $9.99.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Lintel for Mac">
+  <meta property="og:description" content="Your Mac's notch, put to work.">
+  <meta property="og:image" content="img/home.png">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=36188ad">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="#top"><img src="img/icon.png" width="28" height="28" alt="">Lintel</a>
+    <a class="version" id="version" href="https://github.com/aaravjain-create/Lintel/releases">v0.1.0</a>
+    <nav aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="button small primary" href="https://github.com/aaravjain-create/Lintel/releases/latest/download/Lintel.zip">Download</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <h1>Your Mac's notch, put to work.</h1>
+      <p class="lede">Lintel turns the notch into a home for your music, notifications, notes, files and quick controls. On Macs without a notch, it becomes a Dynamic Island.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/aaravjain-create/Lintel/releases/latest/download/Lintel.zip">Download free</a>
+        <a class="button" href="#pricing">Get Pro for $9.99</a>
+      </div>
+      <p class="fine">Every download includes 7 days of Pro. macOS 14 Sonoma or later.</p>
+    </section>
+
+    <!-- The top half of a Mac screen: the notch plays once, then opens on hover or tap. -->
+    <section class="demo" aria-label="Try Lintel">
+      <div class="screen">
+        <div class="wallpaper" aria-hidden="true"></div>
+        <div class="menubar" aria-hidden="true">
+          <span class="left"><b>Lintel</b><span>File</span><span>Edit</span><span>View</span></span>
+          <span class="right">Sat 9:41</span>
+        </div>
+        <button class="notch" type="button" aria-expanded="false" aria-label="Open Lintel's panel">
+          <img class="panel" src="img/home.png" width="1280" height="414" alt="">
+          <span class="wing left"><span class="art"></span></span>
+          <span class="wing right"><span class="bars"><i></i><i></i><i></i><i></i></span></span>
+          <span class="drop">
+            <span class="app-dot">M</span>
+            <span class="drop-text"><b>Maya</b><span>Dinner at 8? I booked the place by the river.</span></span>
+            <span class="reply">Reply</span>
+          </span>
+        </button>
+        <p class="hint" aria-hidden="true">Hover over the notch to open it</p>
+      </div>
+    </section>
+
+    <section class="activities" id="features">
+      <h2>It tells you things, then gets out of the way</h2>
+      <p class="sub">With the notch closed, Lintel shows what's happening right beside it.</p>
+      <ul class="chips">
+        <li><span class="chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/></svg><span class="gap"></span><span class="meter"><i style="width:62%"></i></span></span><span class="cap">Volume</span></li>
+        <li><span class="chip"><span class="ring" style="--p:.7"></span><span class="gap"></span><b class="orange">18:42</b></span><span class="cap">Timer</span></li>
+        <li><span class="chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1 3 9h4l-1 6 6-8H8z" fill="#34c759"/></svg><span class="gap"></span><b class="green">87%</b></span><span class="cap">Charging</span></li>
+        <li><span class="chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3a3 3 0 0 0-1 5.8V13h2V3zm8 0a3 3 0 0 1 1 5.8V13h-2V3z" fill="currentColor"/></svg><span class="gap"></span><b>100%</b></span><span class="cap">AirPods</span></li>
+        <li><span class="chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2a6 6 0 1 0 4 10.5A6.5 6.5 0 0 1 10 2z" fill="#a78bfa"/></svg><span class="gap"></span><b class="violet">On</b></span><span class="cap">Do Not Disturb</span></li>
+        <li><span class="chip"><span class="spark" aria-hidden="true">✳</span><span class="gap"></span><b class="orange">Needs you</b></span><span class="cap">Claude Code</span></li>
+      </ul>
+    </section>
+
+    <section class="tour" aria-label="Inside Lintel">
+      <figure>
+        <img src="img/home.png" width="1280" height="414" alt="Lintel's Home tab: album art, the song playing with playback controls, and today's calendar">
+        <figcaption>
+          <h2>Music and your day</h2>
+          <p>See what's playing, skip a song or check what's next on your calendar. A new song peeks out on its own.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/notes.png" width="1280" height="414" alt="Lintel's Notes tab: a to-do list beside a quick note">
+        <figcaption>
+          <h2>Notes and to-dos</h2>
+          <p>Jot a note or tick off a task without opening another app. Everything stays on your Mac.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/controls.png" width="1280" height="414" alt="Lintel's Controls tab: Keep Awake, Dark Mode, Mute, Wi-Fi, Bluetooth, Screenshot, Display Off, Lock Screen, Timer and Settings">
+        <figcaption>
+          <h2>The switches you reach for</h2>
+          <p>Keep your Mac awake, switch Dark Mode, connect your AirPods, take a screenshot straight to the shelf, or lock the screen.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/focus.png" width="1280" height="414" alt="A Pomodoro focus timer counting down 24:57 in the notch">
+        <figcaption>
+          <h2>A focus timer that stays in view</h2>
+          <p>Twenty-five minutes on, five off. The countdown sits beside the notch while you work.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/stats.png" width="1280" height="414" alt="Lintel's System panel: CPU, memory, network and disk">
+        <figcaption>
+          <h2>What your Mac is up to</h2>
+          <p>CPU, memory, network and disk at a glance, measured only while you look.</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="more">
+      <h2>And the small things</h2>
+      <ul>
+        <li><b>Notifications</b> appear in the notch the moment they arrive, with Reply.</li>
+        <li><b>Volume and brightness</b> show up in the notch, in the style you pick.</li>
+        <li><b>A file shelf:</b> drop files on the notch to keep them or AirDrop them.</li>
+        <li><b>Clipboard history</b> and saved snippets.</li>
+        <li><b>Join</b> Zoom, Meet and Teams calls from the reminder.</li>
+        <li><b>Synced lyrics</b> for the song that's playing.</li>
+        <li><b>Shortcuts:</b> Control-Shift-1 to 5 open a tab directly.</li>
+        <li><b>Claude Code and Codex</b> tell you when they need you.</li>
+      </ul>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <h2>Free, or Pro once</h2>
+      <p class="sub">Every feature is in both. Free has daily limits; Pro removes them. No subscription.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <p class="price">$0</p>
+          <a class="button" href="https://github.com/aaravjain-create/Lintel/releases/latest/download/Lintel.zip">Download</a>
+        </div>
+        <div class="plan pro">
+          <h3>Pro</h3>
+          <p class="price">$9.99 <span>once</span></p>
+          <a class="button primary" id="buy" href="#pricing" data-checkout="">Buy Pro for $9.99</a>
+          <p class="note" id="buy-note">Pro goes on sale soon. Until then, every download includes 7 days of Pro.</p>
+        </div>
+      </div>
+      <table class="limits">
+        <caption>What Free includes</caption>
+        <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Clipboard history</th><td>Latest 5 items</td><td>Everything you keep</td></tr>
+          <tr><th scope="row">File shelf</th><td>3 files</td><td>No limit</td></tr>
+          <tr><th scope="row">Open to-dos</th><td>5</td><td>No limit</td></tr>
+          <tr><th scope="row">Snippets</th><td>2</td><td>No limit</td></tr>
+          <tr><th scope="row">Focus sessions</th><td>1 a day</td><td>No limit</td></tr>
+          <tr><th scope="row">Songs with lyrics</th><td>5 a day</td><td>No limit</td></tr>
+          <tr><th scope="row">File conversions</th><td>3 a day</td><td>No limit</td></tr>
+          <tr><th scope="row">Screenshots to the shelf</th><td>5 a day</td><td>No limit</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="faq" id="faq">
+      <h2>Questions</h2>
+      <details>
+        <summary>Does Lintel collect my data?</summary>
+        <p>No. Your music, notifications, notes, clipboard and files stay on your Mac. Lintel only goes online to check for updates and, if you turn on synced lyrics, to look up the song that's playing on LRCLIB, a free lyrics database.</p>
+      </details>
+      <details>
+        <summary>Which permissions does it need?</summary>
+        <p>None to start. Each feature asks only when you turn it on: music control asks to talk to Music or Spotify, instant notifications need Accessibility, Focus and full notification text need Full Disk Access, and the calendar asks for Calendar access.</p>
+      </details>
+      <details>
+        <summary>My Mac doesn't have a notch. Does it work?</summary>
+        <p>Yes. On Macs and displays without a notch, Lintel becomes a Dynamic Island at the top of the screen. You can pick which displays it appears on.</p>
+      </details>
+      <details>
+        <summary>Why does macOS warn me when I first open it?</summary>
+        <p>macOS checks apps downloaded from the internet. Open System Settings › Privacy &amp; Security and click Open Anyway next to Lintel. You only do this once.</p>
+      </details>
+      <details>
+        <summary>How do updates work?</summary>
+        <p>Lintel checks for a new version once a day and installs it when you say so. You can also choose Check for Updates from its menu bar icon.</p>
+      </details>
+      <details>
+        <summary>Is Pro a subscription?</summary>
+        <p>No. Pro is a one-time $9.99 that removes Free's daily limits, with updates included. Every download includes 7 days of Pro, so you can try it first.</p>
+      </details>
+    </section>
+
+    <section class="closing">
+      <img src="img/icon.png" width="72" height="72" alt="">
+      <h2>Give your notch something to do</h2>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/aaravjain-create/Lintel/releases/latest/download/Lintel.zip">Download free</a>
+        <a class="button" href="#pricing">Get Pro for $9.99</a>
+      </div>
+      <ol class="steps">
+        <li>Open <b>Lintel.zip</b> and drag Lintel into Applications.</li>
+        <li>Open Lintel; if macOS asks, click <b>Open Anyway</b> in Privacy &amp; Security.</li>
+        <li>Hover over the notch.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand"><img src="img/icon.png" width="24" height="24" alt=""> Lintel for Mac</div>
+    <p>Your music, notes and files stay on your Mac.</p>
+    <nav aria-label="Links"><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://github.com/aaravjain-create/Lintel/releases">What's new</a></nav>
+  </footer>
+
+  <script>
+    // The notch: after its intro it rests as the music activity and opens on hover or tap.
+    const notch = document.querySelector('.notch');
+    const rest = () => notch.classList.add('rested');
+    notch.addEventListener('animationend', (e) => { if (e.animationName === 'notch-life') rest(); });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) rest();
+    setTimeout(rest, 6500);
+    const setOpen = (open) => {
+      if (!notch.classList.contains('rested')) return;
+      notch.classList.toggle('open', open);
+      notch.setAttribute('aria-expanded', String(open));
+    };
+    notch.addEventListener('mouseenter', () => setOpen(true));
+    notch.addEventListener('mouseleave', () => setOpen(false));
+    notch.addEventListener('click', () => setOpen(!notch.classList.contains('open')));
+    notch.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+
+    // Buy turns on once a checkout link is set.
+    const buy = document.getElementById('buy');
+    if (buy.dataset.checkout) {
+      buy.href = buy.dataset.checkout;
+      document.getElementById('buy-note').hidden = true;
+    } else {
+      buy.setAttribute('aria-disabled', 'true');
+      buy.textContent = 'Coming soon';
+    }
+
+  </script>
+</body>
+</html>
