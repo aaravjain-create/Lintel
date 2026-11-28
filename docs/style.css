@@ -361,7 +361,7 @@ footer {
 }
 footer p { margin: 0; flex: 1; }
 footer .brand { font-size: 1rem; color: var(--ink); }
-footer nav { display: flex; gap: 1.5rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--ink); }
 
@@ -392,3 +392,20 @@ footer a:hover { color: var(--ink); }
   .notch, .notch-hit { transition: none; }
   .wing:not(:empty), .drop:not(:empty), .bars i, .hint, .panel img { animation: none; }
 }
+
+/* Support, privacy, terms and refunds pages */
+.doc { max-width: var(--measure); margin: 0 auto; padding: 4rem 1rem 5rem; }
+.doc h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 0.75rem; }
+.doc h2 { font-size: 1.35rem; margin: 2.5rem 0 0.5rem; }
+.doc .lede { font-size: 1.3rem; color: var(--ink); }
+.doc .updated { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.5rem; }
+.doc p, .doc li { color: var(--muted); }
+.doc b { color: var(--ink); font-weight: 600; }
+.doc a { color: var(--accent); }
+.doc ul { padding-left: 1.2rem; }
+.doc li { margin: 0.4rem 0; }
+.doc details { border-top: 1px solid var(--line); padding: 0.85rem 0; }
+.doc details:last-of-type { border-bottom: 1px solid var(--line); }
+.doc summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.doc code { font-size: 0.9em; }
+.topbar nav a[aria-current="page"] { color: var(--ink); }
