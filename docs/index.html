@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=36188ad">
+  <link rel="stylesheet" href="style.css?v=b2daea1">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -40,25 +40,34 @@
       <p class="fine">Every download includes 7 days of Pro. macOS 14 Sonoma or later.</p>
     </section>
 
-    <!-- The top half of a Mac screen: the notch plays once, then opens on hover or tap. -->
+    <!-- The top half of a Mac screen with a notch you can play with. -->
     <section class="demo" aria-label="Try Lintel">
       <div class="screen">
         <div class="wallpaper" aria-hidden="true"></div>
         <div class="menubar" aria-hidden="true">
           <span class="left"><b>Lintel</b><span>File</span><span>Edit</span><span>View</span></span>
-          <span class="right">Sat 9:41</span>
+          <span class="right" id="clock">Sat 9:41</span>
         </div>
-        <button class="notch" type="button" aria-expanded="false" aria-label="Open Lintel's panel">
-          <img class="panel" src="img/home.png" width="1280" height="414" alt="">
-          <span class="wing left"><span class="art"></span></span>
-          <span class="wing right"><span class="bars"><i></i><i></i><i></i><i></i></span></span>
-          <span class="drop">
-            <span class="app-dot">M</span>
-            <span class="drop-text"><b>Maya</b><span>Dinner at 8? I booked the place by the river.</span></span>
-            <span class="reply">Reply</span>
-          </span>
-        </button>
-        <p class="hint" aria-hidden="true">Hover over the notch to open it</p>
+        <div class="notch" id="notch" data-mode="idle">
+          <button class="notch-hit" id="notch-hit" type="button" aria-expanded="false" aria-label="Open Lintel's panel"></button>
+          <span class="wing left" id="wing-left"></span>
+          <span class="wing right" id="wing-right"></span>
+          <span class="drop" id="drop" aria-live="polite"></span>
+          <div class="panel" id="panel" hidden>
+            <img id="panel-img" src="img/home.png" width="1280" height="414" alt="Lintel's open panel">
+            <div class="hotspots" id="hotspots"></div>
+          </div>
+        </div>
+        <p class="hint" id="hint" aria-hidden="true">Hover over the notch, or try the buttons below</p>
+      </div>
+      <div class="try" role="group" aria-label="Try an activity">
+        <button type="button" data-try="music" aria-pressed="true">♪ Music</button>
+        <button type="button" data-try="message">Message</button>
+        <button type="button" data-try="volume">Volume</button>
+        <button type="button" data-try="timer" aria-pressed="false">Timer</button>
+        <button type="button" data-try="charging">Charging</button>
+        <button type="button" data-try="airpods">AirPods</button>
+        <button type="button" data-try="focus">Focus</button>
       </div>
     </section>
 
@@ -208,23 +217,9 @@
     <nav aria-label="Links"><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://github.com/aaravjain-create/Lintel/releases">What's new</a></nav>
   </footer>
 
+  <script src="demo.js"></script>
   <script>
-    // The notch: after its intro it rests as the music activity and opens on hover or tap.
-    const notch = document.querySelector('.notch');
-    const rest = () => notch.classList.add('rested');
-    notch.addEventListener('animationend', (e) => { if (e.animationName === 'notch-life') rest(); });
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) rest();
-    setTimeout(rest, 6500);
-    const setOpen = (open) => {
-      if (!notch.classList.contains('rested')) return;
-      notch.classList.toggle('open', open);
-      notch.setAttribute('aria-expanded', String(open));
-    };
-    notch.addEventListener('mouseenter', () => setOpen(true));
-    notch.addEventListener('mouseleave', () => setOpen(false));
-    notch.addEventListener('click', () => setOpen(!notch.classList.contains('open')));
-    notch.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-
+    // The playable notch lives in demo.js.
     // Buy turns on once a checkout link is set.
     const buy = document.getElementById('buy');
     if (buy.dataset.checkout) {

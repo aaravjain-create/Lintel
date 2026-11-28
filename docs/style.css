@@ -95,25 +95,40 @@ h1 { margin: 0; font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 1; letter-sp
 }
 .menubar .left { display: flex; gap: 1.1rem; }
 
+/* The notch: its size follows what it's showing (data-mode, set by demo.js). */
 .notch {
+  --w: 12.5rem; --h: 1.9rem; --r: 0.9rem;
   position: absolute; z-index: 2; top: 0; left: 50%; translate: -50% 0;
-  width: 12.5rem; height: 1.9rem; padding: 0; border: 0;
-  color: #edebff; font: inherit; text-align: left; cursor: pointer;
-  background: var(--black); border-radius: 0 0 0.9rem 0.9rem;
-  animation: notch-life 5.2s cubic-bezier(.3, 1.3, .5, 1) 0.6s both;
-}
-.notch.rested {
-  animation: none; width: 18.5rem; height: 1.9rem;
+  width: var(--w); height: var(--h);
+  color: #edebff; background: var(--black); border-radius: 0 0 var(--r) var(--r);
   transition: width 0.5s cubic-bezier(.3, 1.25, .5, 1), height 0.5s cubic-bezier(.3, 1.25, .5, 1), border-radius 0.4s ease;
 }
-.notch.rested.open { width: min(36rem, 86vw); height: calc(min(36rem, 86vw) * 414 / 1280); border-radius: 0 0 2.4rem 2.4rem; }
-.panel { position: absolute; top: 0; left: -2.6%; width: 105.2%; height: auto; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
-.notch.open .panel { opacity: 1; transition: opacity 0.35s ease 0.12s; }
-.notch.open .wing, .notch.open .drop { visibility: hidden; }
-.wing { position: absolute; top: 0; height: 1.9rem; width: 2.6rem; display: grid; place-items: center; opacity: 0; animation: pop-in 0.4s ease 1.3s both; }
-.wing.left { left: 0.5rem; }
-.wing.right { right: 0.5rem; }
-.notch.rested .wing { animation: none; opacity: 1; }
+.notch[data-mode="music"], .notch[data-mode="timer"], .notch[data-mode="volume"], .notch[data-mode="charging"] { --w: 18.5rem; }
+.notch[data-mode="airpods"], .notch[data-mode="focus"] { --w: 24rem; }
+.notch[data-mode="message"] { --w: 26rem; --h: 5.4rem; --r: 1.4rem; }
+.notch[data-mode="open"] { --w: min(36rem, 86vw); --h: calc(min(36rem, 86vw) * 414 / 1280); --r: 2.4rem; }
+
+.notch-hit {
+  position: absolute; inset: 0; z-index: 1;
+  padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: inherit;
+}
+.notch[data-mode="open"] .notch-hit { z-index: 0; }
+.notch-hit:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.wing {
+  position: absolute; top: 0; height: 1.9rem;
+  display: flex; align-items: center; gap: 0.45rem;
+  font-size: 0.8rem; white-space: nowrap; pointer-events: none;
+}
+.wing.left { left: 0.75rem; }
+.wing.right { right: 0.75rem; }
+.wing:not(:empty) { animation: pop-in 0.35s cubic-bezier(.3, 1.4, .5, 1) both; }
+.notch[data-mode="open"] .wing { visibility: hidden; }
+.wing svg { width: 1rem; height: 1rem; flex: none; }
+.wing .ink { display: flex; color: #edebff; }
+.wing .label { font-weight: 600; }
+.wing b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.wing .now { color: #a7a4d6; }
 .art { width: 1.3rem; height: 1.3rem; border-radius: 0.4rem; background: var(--sunset); }
 .bars { display: flex; align-items: center; gap: 2px; height: 0.9rem; }
 .bars i { width: 3px; height: 100%; border-radius: 2px; background: #5bf0b0; animation: bar 1.1s ease-in-out infinite alternate; }
@@ -121,33 +136,52 @@ h1 { margin: 0; font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 1; letter-sp
 .bars i:nth-child(2) { animation-delay: -0.8s; }
 .bars i:nth-child(3) { animation-delay: -0.1s; }
 .bars i:nth-child(4) { animation-delay: -0.6s; }
-.drop { position: absolute; left: 0.9rem; right: 0.9rem; top: 2.3rem; display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; line-height: 1.3; opacity: 0; animation: drop-show 5.2s ease 0.6s both; }
-.notch.rested .drop { animation: none; opacity: 0; }
+.wing .meter i { transition: width 0.25s ease; }
+
+.drop {
+  position: absolute; left: 0.9rem; right: 0.9rem; top: 2.25rem;
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 0.8rem; line-height: 1.3; pointer-events: none;
+}
+.drop:not(:empty) { animation: drop-in 0.4s ease 0.12s both; }
 .app-dot { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 0.45rem; display: grid; place-items: center; font-weight: 700; color: #fff; background: #34c759; }
-.drop-text { display: grid; min-width: 0; }
+.app-dot.small { width: 1.1rem; height: 1.1rem; border-radius: 0.3rem; font-size: 0.65rem; }
+.drop-text { display: grid; min-width: 0; flex: 1; }
 .drop-text span { color: #a7a4d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .reply { flex: none; padding: 0.2rem 0.65rem; border-radius: 99px; background: rgba(255, 255, 255, 0.16); font-weight: 600; }
+
+.panel { position: absolute; inset: 0; z-index: 1; }
+.panel img, .hotspots { position: absolute; top: 0; left: -2.6%; width: 105.2%; height: auto; }
+.panel img { animation: fade 0.3s ease 0.1s both; }
+.hotspots { aspect-ratio: 1280 / 414; }
+.spot {
+  position: absolute; padding: 0; border: 0; border-radius: 0.5rem; cursor: pointer;
+  background: transparent; transition: background 0.15s;
+}
+.spot:hover { background: rgba(255, 255, 255, 0.1); }
+.spot:focus-visible { outline: 2px solid #fff; }
+
 .hint {
   position: absolute; z-index: 1; bottom: 38%; margin: 0; padding: 0.35rem 0.85rem; border-radius: 99px;
   font-size: 0.85rem; color: #fff; background: rgba(21, 22, 46, 0.35);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  opacity: 0; animation: pop-in 0.5s ease 6s both;
+  animation: pop-in 0.5s ease 3.5s both; transition: opacity 0.3s;
 }
-.screen:has(.open) .hint { opacity: 0 !important; }
+.hint.gone, .screen:has([data-mode="open"]) .hint { opacity: 0; animation: none; }
 
-@keyframes notch-life {
-  0%   { width: 12.5rem; height: 1.9rem; }
-  12%  { width: 18.5rem; height: 1.9rem; }
-  34%  { width: 18.5rem; height: 1.9rem; border-radius: 0 0 0.9rem 0.9rem; }
-  44%  { width: 26rem; height: 5.4rem; border-radius: 0 0 1.4rem 1.4rem; }
-  82%  { width: 26rem; height: 5.4rem; border-radius: 0 0 1.4rem 1.4rem; }
-  92%, 100% { width: 18.5rem; height: 1.9rem; border-radius: 0 0 0.9rem 0.9rem; }
+/* The buttons under the screen */
+.try { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: -2.5rem; position: relative; }
+.try button {
+  min-height: 2.5rem; padding: 0 1rem; border-radius: 99px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s;
 }
-@keyframes drop-show {
-  0%, 40% { opacity: 0; transform: translateY(-0.4rem); }
-  48%, 78% { opacity: 1; transform: none; }
-  86%, 100% { opacity: 0; transform: translateY(-0.4rem); }
-}
+.try button:hover { transform: translateY(-1px); }
+.try button:active { transform: scale(0.96); }
+.try button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+@keyframes drop-in { from { opacity: 0; transform: translateY(-0.4rem); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pop-in { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: none; } }
 @keyframes bar { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
 
@@ -243,17 +277,13 @@ footer a:hover { color: var(--ink); }
   .tour figure, .tour figure:nth-child(even) { grid-template-columns: 1fr; gap: 1.25rem; }
   .tour figure:nth-child(even) img { order: 0; }
   .menubar .left span { display: none; }
-  @keyframes notch-life {
-    0%   { width: 9rem; height: 1.9rem; }
-    12%, 34% { width: 14rem; height: 1.9rem; }
-    44%, 82% { width: min(21rem, 80vw); height: 5.4rem; border-radius: 0 0 1.4rem 1.4rem; }
-    92%, 100% { width: 14rem; height: 1.9rem; }
-  }
-  .notch.rested { width: 14rem; }
+  .notch[data-mode="music"], .notch[data-mode="timer"], .notch[data-mode="volume"], .notch[data-mode="charging"] { --w: 15rem; }
+  .notch[data-mode="airpods"], .notch[data-mode="focus"] { --w: min(19rem, 76vw); }
+  .notch[data-mode="message"] { --w: min(20rem, 78vw); }
+  .notch { --w: 10rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .notch, .wing, .drop, .bars i, .hint { animation: none; }
-  .notch.rested { transition: none; }
-  .wing, .hint { opacity: 1; }
+  .notch, .notch-hit { transition: none; }
+  .wing:not(:empty), .drop:not(:empty), .bars i, .hint, .panel img { animation: none; }
 }
