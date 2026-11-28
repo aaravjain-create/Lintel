@@ -8,7 +8,6 @@
   const panel = document.getElementById('panel');
   const panelImg = document.getElementById('panel-img');
   const hotspots = document.getElementById('hotspots');
-  const hint = document.getElementById('hint');
   const buttons = [...document.querySelectorAll('[data-try]')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hoverable = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -130,7 +129,7 @@
   function setOpen(open) {
     if (open === state.open) return;
     state.open = open;
-    if (open) { state.flash = null; clearTimeout(flashTimer); hint.classList.add('gone'); }
+    if (open) { state.flash = null; clearTimeout(flashTimer); }
     render();
   }
 
@@ -144,7 +143,6 @@
   document.addEventListener('click', (e) => { if (state.open && !notch.contains(e.target)) setOpen(false); });
 
   buttons.forEach((b) => b.addEventListener('click', () => {
-    hint.classList.add('gone');
     switch (b.dataset.try) {
       case 'music': state.music = !state.music; state.open = false; render(); break;
       case 'message': flash('message', 4500); break;
@@ -160,11 +158,10 @@
     }
   }));
 
-  // The timer counts down live; the menu bar clock shows the real time.
+  // The timer counts down live.
   tick = setInterval(() => {
-    if (state.timerEnd && state.timerEnd <= Date.now()) state.timerEnd = null;
+    if (state.timerEnd && state.timerEnd <= Date.now()) { state.timerEnd = null; render(); }
     if (state.timerEnd && mode() === 'timer') render();
-    document.getElementById('clock').textContent = new Date().toLocaleTimeString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
   }, 1000);
 
   // ---------- Intro: music comes on, then a message arrives ----------

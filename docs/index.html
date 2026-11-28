@@ -13,13 +13,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=b2daea1">
+  <link rel="stylesheet" href="style.css?v=4e38bc4">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
+  <!-- A real notch at the top of the page: hover to open it, or use the buttons under the hero. -->
+  <div class="notch" id="notch" data-mode="idle">
+    <button class="notch-hit" id="notch-hit" type="button" aria-expanded="false" aria-label="Open Lintel's panel"></button>
+    <span class="wing left" id="wing-left"></span>
+    <span class="wing right" id="wing-right"></span>
+    <span class="drop" id="drop" aria-live="polite"></span>
+    <div class="panel" id="panel" hidden>
+      <img id="panel-img" src="img/home.png" width="1280" height="414" alt="Lintel's open panel">
+      <div class="hotspots" id="hotspots"></div>
+    </div>
+  </div>
+
   <header class="topbar">
-    <a class="brand" href="#top"><img src="img/icon.png" width="28" height="28" alt="">Lintel</a>
+    <a class="brand" href="#top"><img src="img/icon.png" width="28" height="28" alt=""><span>Lintel</span></a>
     <a class="version" id="version" href="https://github.com/aaravjain-create/Lintel/releases">v0.1.0</a>
     <nav aria-label="Sections">
       <a href="#features">Features</a>
@@ -40,26 +52,9 @@
       <p class="fine">Every download includes 7 days of Pro. macOS 14 Sonoma or later.</p>
     </section>
 
-    <!-- The top half of a Mac screen with a notch you can play with. -->
-    <section class="demo" aria-label="Try Lintel">
-      <div class="screen">
-        <div class="wallpaper" aria-hidden="true"></div>
-        <div class="menubar" aria-hidden="true">
-          <span class="left"><b>Lintel</b><span>File</span><span>Edit</span><span>View</span></span>
-          <span class="right" id="clock">Sat 9:41</span>
-        </div>
-        <div class="notch" id="notch" data-mode="idle">
-          <button class="notch-hit" id="notch-hit" type="button" aria-expanded="false" aria-label="Open Lintel's panel"></button>
-          <span class="wing left" id="wing-left"></span>
-          <span class="wing right" id="wing-right"></span>
-          <span class="drop" id="drop" aria-live="polite"></span>
-          <div class="panel" id="panel" hidden>
-            <img id="panel-img" src="img/home.png" width="1280" height="414" alt="Lintel's open panel">
-            <div class="hotspots" id="hotspots"></div>
-          </div>
-        </div>
-        <p class="hint" id="hint" aria-hidden="true">Hover over the notch, or try the buttons below</p>
-      </div>
+    <section class="demo" id="try" aria-labelledby="try-title">
+      <h2 id="try-title">Try it on the notch at the top of this page</h2>
+      <p class="sub">Hover over it (or tap it) to open Lintel, or press one of these.</p>
       <div class="try" role="group" aria-label="Try an activity">
         <button type="button" data-try="music" aria-pressed="true">♪ Music</button>
         <button type="button" data-try="message">Message</button>
